@@ -45,7 +45,6 @@ describe.each(PAGE_KEYS)('movimento (%s)', (key) => {
 
   test('sem JS ou com reduced-motion: nada fica escondido', () => {
     expect(rulesHiding(outside).filter((s) => /\.reveal|\.enter/.test(s))).toEqual([]);
-    expect(outside).not.toMatch(/--progress:\s*0(?![.\d])/);
   });
 
   test('estados escondidos: .enter sob .js, .reveal sob .motion, e só com no-preference', () => {

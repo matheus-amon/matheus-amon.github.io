@@ -32,9 +32,15 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface Certification {
+  name: string;
+  /** Link do certificado (ex.: "Exibir credencial" no LinkedIn). Sem link, aparece só o nome. */
+  href?: string;
+}
+
 export interface CertificationGroup {
   issuer: string;
-  items: string[];
+  items: Certification[];
 }
 
 /** Slot futuro: a seção "Escritos" só aparece quando houver itens. */
@@ -64,8 +70,6 @@ export interface UiStrings {
   stackHeading: string;
   educationEyebrow: string;
   educationHeading: string;
-  educationLabel: string;
-  certificationsLabel: string;
   writingHeading: string;
   contactEyebrow: string;
   contactHeading: string;
@@ -90,11 +94,10 @@ export interface CV {
     cvPdf: string;
   };
   experience: Company[];
-  earlier: { name: string; period: string; location: string; summary: string };
+  earlier: { name: string; title: string; period: string; location: string; summary: string };
   projects: Project[];
   githubAll: string;
   skills: SkillGroup[];
-  education: { school: string; course: string; location: string };
   certifications: CertificationGroup[];
   writing?: Post[];
 }

@@ -22,10 +22,10 @@ const { ui } = cv;
             <h3 class="company-name">{company.name}</h3>
             <span class="mono muted">{company.location}</span>
           </header>
-          <ol class="timeline" data-timeline>
+          <ol class="timeline">
             {company.roles.map((role) => (
               <li class="role reveal">
-                <span class="role-dot" aria-hidden="true" />
+                <span class={role.current ? 'role-dot role-dot--current' : 'role-dot'} aria-hidden="true" />
                 <div class="role-head">
                   <h4 class="role-title">
                     {role.title}
@@ -48,7 +48,8 @@ const { ui } = cv;
     <aside class="earlier reveal" aria-labelledby="earlier-title">
       <h3 id="earlier-title" class="earlier-title">{ui.earlierHeading}</h3>
       <p class="earlier-name">
-        {cv.earlier.name} <span class="mono muted">· {cv.earlier.period} · {cv.earlier.location}</span>
+        {cv.earlier.title} · {cv.earlier.name}
+        <span class="mono muted">· {cv.earlier.period} · {cv.earlier.location}</span>
       </p>
       <p class="muted">{cv.earlier.summary}</p>
     </aside>

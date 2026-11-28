@@ -55,7 +55,7 @@ describe.each([
   });
 
   test('nenhum telefone', () => {
-    expect(strings(cv).filter(([, s]) => /\d{4,5}-\d{4}|99968/.test(s))).toEqual([]);
+    expect(strings(cv).filter(([, s]) => /\+55|\d{4,5}-\d{4}/.test(s))).toEqual([]);
   });
 
   test('nenhum termo de jogo de azar (usar iGaming)', () => {
@@ -68,6 +68,7 @@ describe.each([
       cv.person.github,
       cv.githubAll,
       ...cv.projects.flatMap((p) => p.links.map((l) => l.href)),
+      ...cv.certifications.flatMap((c) => c.items.flatMap((i) => (i.href ? [i.href] : []))),
     ];
     expect(hrefs.filter((h) => !h.startsWith('https://'))).toEqual([]);
   });
@@ -93,10 +94,10 @@ describe.each([
     expect(cv.meta.ogImage).toBe(`/og-${locale}.jpg`);
   });
 
-  test('só a primeira posição é atual e cada uma tem 3 bullets', () => {
+  test('um cargo por empresa, atual, com até 5 bullets', () => {
     const roles = cv.experience.flatMap((c) => c.roles);
-    expect(roles.map((r) => r.current ?? false)).toEqual([true, false, false]);
-    expect(roles.map((r) => r.bullets.length)).toEqual([3, 3, 3]);
+    expect(roles.map((r) => r.current ?? false)).toEqual([true]);
+    expect(roles.every((r) => r.bullets.length >= 3 && r.bullets.length <= 5)).toBe(true);
   });
 
   // Deliberately a fixed list rather than a count. A card on a CV is a claim
@@ -152,16 +153,11 @@ describe('fidelidade (textos aprovados)', () => {
   });
 
   test('cargos reais do CV', () => {
-    expect(pt.experience[0].roles.map((r) => r.title)).toEqual([
-      'Analista de Dados',
-      'Analista Financeiro',
-      'Analista de Qualidade de Software Júnior',
-    ]);
-    expect(en.experience[0].roles.map((r) => r.title)).toEqual([
-      'Data Analyst',
-      'Financial Analyst',
-      'Junior Software QA Analyst',
-    ]);
+    // Só o cargo que define cada empresa, pelo período inteiro nela.
+    expect(pt.experience[0].roles.map((r) => [r.title, r.period])).toEqual([['Analista de Dados', 'abr 2024 — presente']]);
+    expect(en.experience[0].roles.map((r) => [r.title, r.period])).toEqual([['Data Analyst', 'Apr 2024 — Present']]);
+    expect([pt.earlier.title, pt.earlier.period]).toEqual(['Assistente de Prevenção de Perdas', 'fev 2021 — abr 2024']);
+    expect([en.earlier.title, en.earlier.period]).toEqual(['Loss Prevention Assistant', 'Feb 2021 — Apr 2024']);
   });
 
   test('localização', () => {
