@@ -1,5 +1,3 @@
-import { timelineProgress } from '../lib/timeline';
-
 function setupMenu(): void {
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const list = document.getElementById('nav-list');
@@ -38,37 +36,9 @@ function setupReveal(): void {
   items.forEach((el) => observer.observe(el));
 }
 
-function setupTimeline(): void {
-  const timelines = document.querySelectorAll<HTMLElement>('[data-timeline]');
-  if (timelines.length === 0) return;
-
-  let scheduled = false;
-  const update = () => {
-    scheduled = false;
-    const anchor = window.innerHeight * 0.6;
-    timelines.forEach((timeline) => {
-      const rect = timeline.getBoundingClientRect();
-      timeline.style.setProperty('--progress', timelineProgress(anchor, rect.top, rect.height).toFixed(3));
-      timeline.querySelectorAll<HTMLElement>('.role').forEach((role) => {
-        role.classList.toggle('is-lit', role.getBoundingClientRect().top < anchor);
-      });
-    });
-  };
-  const schedule = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(update);
-  };
-
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  update();
-}
-
 setupMenu();
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   setupReveal();
-  setupTimeline();
   // Só esconde os blocos depois que tudo acima rodou: se algo falhar, o conteúdo continua visível.
   document.documentElement.classList.add('motion');
 }

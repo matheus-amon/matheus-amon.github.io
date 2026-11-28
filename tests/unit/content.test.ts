@@ -68,6 +68,7 @@ describe.each([
       cv.person.github,
       cv.githubAll,
       ...cv.projects.flatMap((p) => p.links.map((l) => l.href)),
+      ...cv.certifications.flatMap((c) => c.items.flatMap((i) => (i.href ? [i.href] : []))),
     ];
     expect(hrefs.filter((h) => !h.startsWith('https://'))).toEqual([]);
   });

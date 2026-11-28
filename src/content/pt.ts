@@ -27,10 +27,8 @@ export const pt: CV = {
     seeAllGithub: 'Ver todos no GitHub',
     stackEyebrow: 'Stack',
     stackHeading: 'Habilidades técnicas',
-    educationEyebrow: 'Formação',
-    educationHeading: 'Formação e certificações',
-    educationLabel: 'Educação',
-    certificationsLabel: 'Certificações e cursos',
+    educationEyebrow: 'Certificações',
+    educationHeading: 'Certificações e cursos',
     writingHeading: 'Escritos',
     contactEyebrow: 'Contato',
     contactHeading: 'Vamos conversar?',
@@ -161,23 +159,27 @@ export const pt: CV = {
     },
     { id: 'languages', label: 'Idiomas', items: ['Português (nativo)', 'Inglês (intermediário)'] },
   ],
-  education: {
-    school: 'Universidade Federal de Campina Grande (UFCG)',
-    course: 'Geografia (incompleto)',
-    location: 'Paraíba',
-  },
   certifications: [
     {
       issuer: 'Udemy (Ed Donner)',
       items: [
-        'The Complete Agentic AI Engineering Course (2025)',
-        'AI in Production: Gen AI and Agentic AI at Scale',
+        { name: 'The Complete Agentic AI Engineering Course (2025)' },
+        { name: 'AI in Production: Gen AI and Agentic AI at Scale' },
       ],
     },
-    { issuer: 'LangChain Academy', items: ['LangGraph Essentials (Python)', 'Deep Agents with LangGraph'] },
+    {
+      issuer: 'LangChain Academy',
+      items: [
+        { name: 'LangGraph Essentials (Python)' },
+        { name: 'Deep Agents with LangGraph' },
+      ],
+    },
     {
       issuer: 'Outros',
-      items: ['Databricks Fundamentals Accreditation', 'Jornada de Dados (Engenharia de Dados)'],
+      items: [
+        { name: 'Databricks Fundamentals Accreditation' },
+        { name: 'Jornada de Dados (Engenharia de Dados)' },
+      ],
     },
   ],
 };

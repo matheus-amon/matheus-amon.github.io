@@ -22,6 +22,7 @@ bun run verify     # type check + testes + build + testes do build
 | Imagem de prévia (LinkedIn/WhatsApp) | rode `bun run og` depois de mudar título, manchete ou foto |
 | Logos da Stack | ao adicionar uma skill, mapeie o ícone em `scripts/icons.ts` e rode `bun run icons` (o teste falha se faltar ícone) |
 | Cores e fontes | `src/styles/base.css` (tokens em `:root`) |
+| Link dos certificados | preencha `href` no item em `certifications` (ex.: `{ name: '…', href: 'https://…' }`) nos dois arquivos de conteúdo; com link, o nome vira clicável |
 | Adicionar artigos | preencha `writing: [{ title, href, date }]` nos dois arquivos de conteúdo; a seção aparece sozinha |
 
 ## Publicando no GitHub Pages (recomendado)

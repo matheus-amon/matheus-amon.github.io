@@ -22,11 +22,10 @@ describe.each(PAGE_KEYS)('seções (%s)', (key) => {
       cv.person.intro,
       cv.person.location,
       cv.earlier.summary,
-      cv.education.school,
       ...cv.experience.flatMap((c) => c.roles.flatMap((r) => [r.title, r.period, ...r.bullets])),
       ...cv.projects.flatMap((p) => [p.name, p.description]),
       ...cv.skills.flatMap((g) => g.items),
-      ...cv.certifications.flatMap((c) => c.items),
+      ...cv.certifications.flatMap((c) => c.items.map((i) => i.name)),
     ];
     expect(expectedTexts.filter((t) => !text.includes(t))).toEqual([]);
   });
@@ -71,15 +70,16 @@ describe.each(PAGE_KEYS)('seções (%s)', (key) => {
   });
 
   test('chips técnicos da stack têm logo; idiomas não', () => {
-    const stack = html.slice(html.indexOf('id="stack"'), html.indexOf('id="education"'));
+    const stack = html.slice(html.indexOf('id="stack"'), html.indexOf('id="certifications"'));
     const technical = cv.skills.filter((g) => g.id !== 'languages').flatMap((g) => g.items).length;
     expect(stack.match(/class="chip-icon/g)?.length).toBe(technical);
     expect(stack.match(/<svg\b/g)?.length).toBe(technical);
     expect(stack).toMatch(/class="chip-icon chip-icon--tile"/);
   });
 
-  test('timeline marcada para o JS', () => {
-    expect(html).toContain('data-timeline');
+  test('só o cargo atual tem a bolinha pulsando', () => {
+    const current = cv.experience.flatMap((c) => c.roles).filter((r) => r.current).length;
+    expect(html.match(/role-dot--current/g)?.length).toBe(current);
     expect(html.match(/class="role reveal"/g)?.length).toBe(3);
   });
 });

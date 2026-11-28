@@ -3,7 +3,6 @@ import { en } from '../../src/content/en';
 import { pt } from '../../src/content/pt';
 import { htmlLang, paths } from '../../src/lib/i18n';
 import { personJsonLd, serializeJsonLd } from '../../src/lib/seo';
-import { timelineProgress } from '../../src/lib/timeline';
 import { withBase } from '../../src/lib/url';
 import { escapeXml, wrapText } from '../../src/lib/xml';
 
@@ -67,19 +66,6 @@ describe('personJsonLd', () => {
     const out = serializeJsonLd({ '@context': 'https://schema.org', '@graph': [{ '@type': 'X', '@id': '</script>' }] });
     expect(out).not.toContain('<');
     expect(JSON.parse(out)['@graph'][0]['@id']).toBe('</script>');
-  });
-});
-
-describe('timelineProgress', () => {
-  test('antes, meio e depois', () => {
-    expect(timelineProgress(100, 200, 400)).toBe(0);
-    expect(timelineProgress(400, 200, 400)).toBe(0.5);
-    expect(timelineProgress(900, 200, 400)).toBe(1);
-  });
-
-  test('altura zero não divide por zero', () => {
-    expect(timelineProgress(100, 200, 0)).toBe(0);
-    expect(timelineProgress(300, 200, 0)).toBe(1);
   });
 });
 
