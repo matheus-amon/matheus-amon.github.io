@@ -55,7 +55,7 @@ describe.each([
   });
 
   test('nenhum telefone', () => {
-    expect(strings(cv).filter(([, s]) => /\d{4,5}-\d{4}|99968/.test(s))).toEqual([]);
+    expect(strings(cv).filter(([, s]) => /\+55|\d{4,5}-\d{4}/.test(s))).toEqual([]);
   });
 
   test('nenhum termo de jogo de azar (usar iGaming)', () => {

@@ -32,7 +32,7 @@ describe.each(PAGE_KEYS)('seções (%s)', (key) => {
   });
 
   test('nenhum telefone e nenhum termo de jogo de azar no HTML', () => {
-    expect(html).not.toMatch(/99968|\d{4,5}-\d{4}/);
+    expect(html).not.toMatch(/\+55|\d{4,5}-\d{4}/);
     expect(text).not.toMatch(/cassino|casino|aposta|betting/i);
   });
 
