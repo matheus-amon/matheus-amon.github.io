@@ -41,6 +41,10 @@ describe.each(PAGE_KEYS)('seções (%s)', (key) => {
     expect(existsSync(distFile(`/cv-${key}.pdf`))).toBe(true);
   });
 
+  test('aviso de disponibilidade no hero, levando ao contato', () => {
+    expect(html).toMatch(new RegExp(`<a class="status[^"]*"[^>]*href="#contact"[^>]*>.*${cv.ui.openToWork}</a>`));
+  });
+
   test('mailto correto', () => {
     expect(html).toContain('href="mailto:matheus.amon@outlook.com"');
   });
@@ -80,7 +84,7 @@ describe.each(PAGE_KEYS)('seções (%s)', (key) => {
 
   test('só o cargo atual tem a bolinha pulsando', () => {
     const current = cv.experience.flatMap((c) => c.roles).filter((r) => r.current).length;
-    expect(html.match(/role-dot--current/g)?.length).toBe(current);
+    expect(html.match(/role-dot--current/g)?.length ?? 0).toBe(current);
     expect(html.match(/class="role reveal"/g)?.length).toBe(cv.experience.flatMap((c) => c.roles).length);
   });
 });

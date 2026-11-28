@@ -60,6 +60,7 @@ export interface UiStrings {
   contactMe: string;
   photoAlt: string;
   current: string;
+  openToWork: string;
   experienceEyebrow: string;
   experienceHeading: string;
   earlierHeading: string;

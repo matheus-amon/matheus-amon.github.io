@@ -416,6 +416,35 @@
   height: 28px;
 }
 
+/* Status no hero */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 5px 12px 5px 10px;
+  border: 1px solid rgb(42 157 150 / 0.3);
+  border-radius: 999px;
+  background: rgb(42 157 150 / 0.08);
+  color: var(--teal-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.status:hover {
+  border-color: var(--teal);
+  background: rgb(42 157 150 / 0.14);
+}
+
+.status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
 /* Certificações */
 .cert-grid {
   display: grid;

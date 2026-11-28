@@ -51,6 +51,7 @@
     border-color: var(--line-strong);
   }
 
+  .status-dot::after,
   .role-dot--current::after {
     content: '';
     position: absolute;

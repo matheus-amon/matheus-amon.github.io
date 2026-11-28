@@ -19,6 +19,7 @@ export const pt: CV = {
     contactMe: 'Fale comigo',
     photoAlt: 'Foto de Matheus Amon Marçal',
     current: 'atual',
+    openToWork: 'Aberto a novas oportunidades',
     experienceEyebrow: 'Experiência',
     experienceHeading: 'Trajetória',
     earlierHeading: 'Antes da tecnologia',
@@ -33,7 +34,7 @@ export const pt: CV = {
     contactEyebrow: 'Contato',
     contactHeading: 'Vamos conversar?',
     contactText:
-      'Quer conversar sobre Engenharia de Dados e IA? O jeito mais rápido de falar comigo é por e-mail.',
+      'Estou aberto a novas oportunidades em Engenharia de Dados e IA. O jeito mais rápido de falar comigo é por e-mail.',
     builtWith: 'Feito com Astro',
   },
   person: {
@@ -56,12 +57,11 @@ export const pt: CV = {
       roles: [
         {
           title: 'Analista de Dados',
-          period: 'abr 2024 — presente',
-          current: true,
+          period: 'abr 2024 — dez 2026',
           bullets: [
-            'Automatizo a operação com microsserviços serverless de IA generativa na AWS (FastAPI, Lambda, S3, SageMaker, Bedrock), com infraestrutura praticamente a custo zero: só o Bedrock é cobrado, o resto foi otimizado para o free tier.',
-            'Mantenho e evoluo pipelines de RAG orquestrados com Lambda e Step Functions, com ingestões personalizadas de múltiplas fontes que melhoraram a governança dos dados, e desenvolvi agentes de IA para consulta a documentos internos do time comercial.',
-            'Modelo dados brutos em camadas analíticas com dbt e mantenho dashboards no Metabase usados pelo time de marketing e pelos decisores da operação.',
+            'Automatizei a operação com microsserviços serverless de IA generativa na AWS (FastAPI, Lambda, S3, SageMaker, Bedrock), com infraestrutura praticamente a custo zero: só o Bedrock era cobrado, o resto foi otimizado para o free tier.',
+            'Mantive e evoluí pipelines de RAG orquestrados com Lambda e Step Functions, com ingestões personalizadas de múltiplas fontes que melhoraram a governança dos dados, e desenvolvi agentes de IA para consulta a documentos internos do time comercial.',
+            'Modelei dados brutos em camadas analíticas com dbt e mantive dashboards no Metabase usados pelo time de marketing e pelos decisores da operação.',
             'Automatizei com pipelines em Python a validação, o confronto e a conciliação de dados entre fornecedores e sistemas internos, garantindo a integridade das informações financeiras.',
             'Substituí cálculos manuais em Excel por processos ETL no Microsoft Fabric e criei dashboards em Power BI sobre comportamento de usuários, fluxos financeiros e posicionamento de jogos em plataformas de iGaming.',
           ],

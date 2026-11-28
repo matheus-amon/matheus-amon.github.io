@@ -94,9 +94,9 @@ describe.each([
     expect(cv.meta.ogImage).toBe(`/og-${locale}.jpg`);
   });
 
-  test('um cargo por empresa, atual, com até 5 bullets', () => {
+  test('um cargo por empresa, já encerrado (saída em dez 2026), com até 5 bullets', () => {
     const roles = cv.experience.flatMap((c) => c.roles);
-    expect(roles.map((r) => r.current ?? false)).toEqual([true]);
+    expect(roles.map((r) => r.current ?? false)).toEqual([false]);
     expect(roles.every((r) => r.bullets.length >= 3 && r.bullets.length <= 5)).toBe(true);
   });
 
@@ -154,8 +154,8 @@ describe('fidelidade (textos aprovados)', () => {
 
   test('cargos reais do CV', () => {
     // Só o cargo que define cada empresa, pelo período inteiro nela.
-    expect(pt.experience[0].roles.map((r) => [r.title, r.period])).toEqual([['Analista de Dados', 'abr 2024 — presente']]);
-    expect(en.experience[0].roles.map((r) => [r.title, r.period])).toEqual([['Data Analyst', 'Apr 2024 — Present']]);
+    expect(pt.experience[0].roles.map((r) => [r.title, r.period])).toEqual([['Analista de Dados', 'abr 2024 — dez 2026']]);
+    expect(en.experience[0].roles.map((r) => [r.title, r.period])).toEqual([['Data Analyst', 'Apr 2024 — Dec 2026']]);
     expect([pt.earlier.title, pt.earlier.period]).toEqual(['Assistente de Prevenção de Perdas', 'fev 2021 — abr 2024']);
     expect([en.earlier.title, en.earlier.period]).toEqual(['Loss Prevention Assistant', 'Feb 2021 — Apr 2024']);
   });

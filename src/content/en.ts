@@ -19,6 +19,7 @@ export const en: CV = {
     contactMe: 'Get in touch',
     photoAlt: 'Photo of Matheus Amon Marçal',
     current: 'current',
+    openToWork: 'Open to new opportunities',
     experienceEyebrow: 'Experience',
     experienceHeading: 'Career path',
     earlierHeading: 'Before tech',
@@ -32,7 +33,7 @@ export const en: CV = {
     writingHeading: 'Writing',
     contactEyebrow: 'Contact',
     contactHeading: "Let's talk",
-    contactText: 'Want to talk about Data Engineering and AI? The fastest way to reach me is by email.',
+    contactText: "I'm open to new opportunities in Data Engineering and AI. The fastest way to reach me is by email.",
     builtWith: 'Built with Astro',
   },
   person: {
@@ -55,12 +56,11 @@ export const en: CV = {
       roles: [
         {
           title: 'Data Analyst',
-          period: 'Apr 2024 — Present',
-          current: true,
+          period: 'Apr 2024 — Dec 2026',
           bullets: [
-            'I automate operations with serverless Generative AI microservices on AWS (FastAPI, Lambda, S3, SageMaker, Bedrock), at near-zero infrastructure cost: only Bedrock is billed, everything else is tuned to stay within the free tier.',
-            "I maintain and evolve RAG pipelines orchestrated with Lambda and Step Functions, with custom ingestion from multiple sources that improved data governance, and built AI agents for querying the sales team's internal documents.",
-            'I model raw data into analytics layers with dbt and maintain Metabase dashboards used by the marketing team and operations decision-makers.',
+            'Automated operations with serverless Generative AI microservices on AWS (FastAPI, Lambda, S3, SageMaker, Bedrock), at near-zero infrastructure cost: only Bedrock was billed, everything else was tuned to stay within the free tier.',
+            "Maintained and evolved RAG pipelines orchestrated with Lambda and Step Functions, with custom ingestion from multiple sources that improved data governance, and built AI agents for querying the sales team's internal documents.",
+            'Modeled raw data into analytics layers with dbt and maintained Metabase dashboards used by the marketing team and operations decision-makers.',
             'Automated validation, cross-checking and reconciliation of data between vendors and internal systems with Python pipelines, ensuring the integrity of financial information.',
             'Replaced manual Excel calculations with ETL processes in Microsoft Fabric and built Power BI dashboards on user behavior, financial flows and game positioning on iGaming platforms.',
           ],
