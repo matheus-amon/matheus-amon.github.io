@@ -56,44 +56,27 @@ export const pt: CV = {
       roles: [
         {
           title: 'Analista de Dados',
-          period: 'jan 2026 — presente',
+          period: 'abr 2024 — presente',
           current: true,
           bullets: [
             'Automatizo a operação com microsserviços serverless de IA generativa na AWS (FastAPI, Lambda, S3, SageMaker, Bedrock), com infraestrutura praticamente a custo zero: só o Bedrock é cobrado, o resto foi otimizado para o free tier.',
-            'Mantenho e evoluo pipelines de RAG orquestrados com Lambda e Step Functions, com ingestões personalizadas de múltiplas fontes que melhoraram a governança dos dados.',
+            'Mantenho e evoluo pipelines de RAG orquestrados com Lambda e Step Functions, com ingestões personalizadas de múltiplas fontes que melhoraram a governança dos dados, e desenvolvi agentes de IA para consulta a documentos internos do time comercial.',
             'Modelo dados brutos em camadas analíticas com dbt e mantenho dashboards no Metabase usados pelo time de marketing e pelos decisores da operação.',
-          ],
-          tags: ['AWS Lambda', 'Step Functions', 'S3', 'SageMaker', 'Bedrock', 'FastAPI', 'dbt', 'Metabase'],
-        },
-        {
-          title: 'Analista Financeiro',
-          period: 'out 2024 — jan 2026',
-          bullets: [
-            'Criei dashboards estratégicos em Power BI para o posicionamento de jogos em plataformas de iGaming, que embasam decisões de campanha.',
-            'Desenvolvi agentes de IA para consulta a documentos internos do time comercial, agilizando o acesso à informação e a tomada de decisão.',
             'Automatizei com pipelines em Python a validação, o confronto e a conciliação de dados entre fornecedores e sistemas internos, garantindo a integridade das informações financeiras.',
+            'Substituí cálculos manuais em Excel por processos ETL no Microsoft Fabric e criei dashboards em Power BI sobre comportamento de usuários, fluxos financeiros e posicionamento de jogos em plataformas de iGaming.',
           ],
-          tags: ['Power BI', 'Python', 'LLM'],
-        },
-        {
-          title: 'Analista de Qualidade de Software Júnior',
-          period: 'abr 2024 — out 2024',
-          bullets: [
-            'Validei e testei as entregas do time de desenvolvimento.',
-            'Construí relatórios em Power BI sobre comportamento de usuários e fluxos financeiros (saques e depósitos) em plataformas de iGaming.',
-            'Substituí cálculos e transformações manuais em Excel por processos ETL no Microsoft Fabric.',
-          ],
-          tags: ['QA', 'Power BI', 'Microsoft Fabric', 'ETL'],
+          tags: ['AWS Lambda', 'Step Functions', 'S3', 'SageMaker', 'Bedrock', 'FastAPI', 'dbt', 'Metabase', 'Python', 'Power BI', 'Microsoft Fabric', 'LLM'],
         },
       ],
     },
   ],
   earlier: {
     name: 'Redepharma',
+    title: 'Assistente de Prevenção de Perdas',
     period: 'fev 2021 — abr 2024',
     location: 'Paraíba',
     summary:
-      'De Jovem Aprendiz a Assistente de Prevenção de Perdas, com gestão interina da equipe. Foi onde comecei com dados: relatórios em Excel e Power BI para o centro de distribuição.',
+      'Prevenção de perdas e controle de estoque no centro de distribuição, com gestão interina da equipe. Foi onde comecei com dados: relatórios e painéis em Excel e Power BI que apontavam gargalos e reduziam custos operacionais.',
   },
   projects: [
     {

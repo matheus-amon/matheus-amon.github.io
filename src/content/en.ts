@@ -55,44 +55,27 @@ export const en: CV = {
       roles: [
         {
           title: 'Data Analyst',
-          period: 'Jan 2026 — Present',
+          period: 'Apr 2024 — Present',
           current: true,
           bullets: [
             'I automate operations with serverless Generative AI microservices on AWS (FastAPI, Lambda, S3, SageMaker, Bedrock), at near-zero infrastructure cost: only Bedrock is billed, everything else is tuned to stay within the free tier.',
-            'I maintain and evolve RAG pipelines orchestrated with Lambda and Step Functions, with custom ingestion from multiple sources that improved data governance.',
+            "I maintain and evolve RAG pipelines orchestrated with Lambda and Step Functions, with custom ingestion from multiple sources that improved data governance, and built AI agents for querying the sales team's internal documents.",
             'I model raw data into analytics layers with dbt and maintain Metabase dashboards used by the marketing team and operations decision-makers.',
-          ],
-          tags: ['AWS Lambda', 'Step Functions', 'S3', 'SageMaker', 'Bedrock', 'FastAPI', 'dbt', 'Metabase'],
-        },
-        {
-          title: 'Financial Analyst',
-          period: 'Oct 2024 — Jan 2026',
-          bullets: [
-            'Built strategic Power BI dashboards for game positioning on iGaming platforms, supporting campaign decisions.',
-            "Developed AI agents for querying the sales team's internal documents, speeding up access to information and decision-making.",
             'Automated validation, cross-checking and reconciliation of data between vendors and internal systems with Python pipelines, ensuring the integrity of financial information.',
+            'Replaced manual Excel calculations with ETL processes in Microsoft Fabric and built Power BI dashboards on user behavior, financial flows and game positioning on iGaming platforms.',
           ],
-          tags: ['Power BI', 'Python', 'LLM'],
-        },
-        {
-          title: 'Junior Software QA Analyst',
-          period: 'Apr 2024 — Oct 2024',
-          bullets: [
-            'Validated and tested deliverables from the development team.',
-            'Built Power BI reports on user behavior and financial flows (withdrawals and deposits) for iGaming platforms.',
-            'Replaced manual Excel calculations and transformations with ETL processes in Microsoft Fabric.',
-          ],
-          tags: ['QA', 'Power BI', 'Microsoft Fabric', 'ETL'],
+          tags: ['AWS Lambda', 'Step Functions', 'S3', 'SageMaker', 'Bedrock', 'FastAPI', 'dbt', 'Metabase', 'Python', 'Power BI', 'Microsoft Fabric', 'LLM'],
         },
       ],
     },
   ],
   earlier: {
     name: 'Redepharma',
+    title: 'Loss Prevention Assistant',
     period: 'Feb 2021 — Apr 2024',
     location: 'Paraíba',
     summary:
-      "From Young Apprentice to Loss Prevention Assistant, serving as interim team lead. That's where I started with data: Excel and Power BI reports for the distribution center.",
+      "Loss prevention and inventory control at the distribution center, serving as interim team lead. That's where I started with data: Excel and Power BI reports and dashboards that pinpointed bottlenecks and cut operating costs.",
   },
   projects: [
     {

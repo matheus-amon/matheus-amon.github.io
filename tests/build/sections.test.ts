@@ -21,6 +21,7 @@ describe.each(PAGE_KEYS)('seções (%s)', (key) => {
       cv.person.title,
       cv.person.intro,
       cv.person.location,
+      cv.earlier.title,
       cv.earlier.summary,
       ...cv.experience.flatMap((c) => c.roles.flatMap((r) => [r.title, r.period, ...r.bullets])),
       ...cv.projects.flatMap((p) => [p.name, p.description]),
@@ -80,6 +81,6 @@ describe.each(PAGE_KEYS)('seções (%s)', (key) => {
   test('só o cargo atual tem a bolinha pulsando', () => {
     const current = cv.experience.flatMap((c) => c.roles).filter((r) => r.current).length;
     expect(html.match(/role-dot--current/g)?.length).toBe(current);
-    expect(html.match(/class="role reveal"/g)?.length).toBe(3);
+    expect(html.match(/class="role reveal"/g)?.length).toBe(cv.experience.flatMap((c) => c.roles).length);
   });
 });

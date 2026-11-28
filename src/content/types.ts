@@ -94,7 +94,7 @@ export interface CV {
     cvPdf: string;
   };
   experience: Company[];
-  earlier: { name: string; period: string; location: string; summary: string };
+  earlier: { name: string; title: string; period: string; location: string; summary: string };
   projects: Project[];
   githubAll: string;
   skills: SkillGroup[];
